@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3 Years Anniversary - Umar & Umma-Hani</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Segoe UI', sans-serif;
+}
+
+body{
+  height:100vh;
+  overflow:hidden;
+  background:#0b0614;
+  color:white;
+  text-align:center;
+}
+
+/* Intro Screen */
+.intro{
+  position:absolute;
+  width:100%;
+  height:100%;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(to bottom, #0b0614, #1a0d2b);
+  z-index:10;
+}
+
+.intro h1{
+  color:#ff4da6;
+  margin-bottom:20px;
+}
+
+.start-btn{
+  padding:12px 25px;
+  border:none;
+  border-radius:30px;
+  background:#ff4da6;
+  color:white;
+  font-size:16px;
+  cursor:pointer;
+}
+
+/* Main Content */
+.main{
+  display:none;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.bg{
+  position:absolute;
+  width:100%;
+  height:100%;
+  background:url("umar.png") center/cover no-repeat;
+  filter:brightness(40%);
+  z-index:-1;
+}
+
+.container{
+  padding:20px;
+  animation:fadeIn 2s ease-in-out;
+}
+
+h2{
+  color:#ff4da6;
+  margin-bottom:15px;
+}
+
+p{
+  font-size:16px;
+  line-height:1.6;
+  max-width:420px;
+  margin:auto;
+}
+
+/* Hearts */
+.heart{
+  position:absolute;
+  color:#ff4da6;
+  animation:float 6s linear infinite;
+}
+
+@keyframes float{
+  0%{transform:translateY(100vh);opacity:1;}
+  100%{transform:translateY(-10vh);opacity:0;}
+}
+
+@keyframes fadeIn{
+  from{opacity:0;}
+  to{opacity:1;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- INTRO -->
+<div class="intro" id="intro">
+  <h1>💖 Umar & Umma-Hani 💖</h1>
+  <p>Celebrating 3 Beautiful Years</p>
+  <br>
+  <button class="start-btn" onclick="startApp()">Enter Our Love Story</button>
+</div>
+
+<!-- MAIN -->
+<div class="main" id="main">
+  <div class="bg"></div>
+
+  <div class="container">
+    <h2>💍 3 Years Anniversary 💍</h2>
+
+    <p>
+      Alhamdulillah for 3 beautiful years together.  
+      Through love, patience and understanding,  
+      Allah has blessed our union.  
+      May our love grow stronger every day.  
+      I love you forever ❤️
+    </p>
+
+    <br><br>
+
+    <p>
+      <strong>Hausa Du’a:</strong><br>
+      Allah Ya kara mana soyayya, zaman lafiya da albarka a rayuwarmu. Ameen.
+    </p>
+
+    <br>
+
+    <p>
+      <strong>Arabic Du’a:</strong><br>
+      اللهم بارك لنا في زواجنا، واجعل بيننا مودة ورحمة، وارزقنا السعادة الدائمة. آمين
+    </p>
+
+  </div>
+</div>
+
+<!-- MUSIC -->
+<audio id="bgMusic" loop>
+  <source src="Gangar so.m4a" type="audio/mpeg">
+</audio>
+
+<script>
+
+// Start App
+function startApp(){
+  document.getElementById("intro").style.display="none";
+  document.getElementById("main").style.display="flex";
+  document.getElementById("bgMusic").play();
+}
+
+// Floating Hearts
+function createHeart(){
+  const heart=document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML="❤";
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.fontSize=(15+Math.random()*25)+"px";
+  document.body.appendChild(heart);
+
+  setTimeout(()=>{heart.remove();},6000);
+}
+setInterval(createHeart,500);
+
+</script>
+
+</body>
+</html>
